@@ -1,0 +1,11 @@
+# Class colours for semantic_segmentation/evaluate_iou.py (the <env>.yaml argument).
+# Class ids follow h5-to-labels.py: 1 = ground, 8 = tree stem; 0 = no labeled point.
+# Colours are in OpenCV BGR order, as evaluate_iou.py compares cv2.imread pixels.
+labels:
+  0: unlabelled
+  1: ground
+  8: tree_trunk
+color_map:
+  0: [0, 0, 0]
+  1: [255, 0, 255]
+  8: [0, 255, 0]
