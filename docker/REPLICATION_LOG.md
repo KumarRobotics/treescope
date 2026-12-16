@@ -34,8 +34,8 @@ released VAT-0723M tree point clouds, and (3) round-trips the VAT-0723M semantic
 CPU-only in about 2.5 min and ends with `[demo] RESULT: PASS`.
 
 The predictions bundled in the repository reproduce the paper (VAT-0723M DBCRE 3.49 cm vs 3.5 cm),
-as do VAT-1022U DBCRE/SLOAM. The other released prediction files (UCM-0523, UCM-0323 dated
-May 2024, after the paper; VAT-0723 SLOAM) do not give the printed RMSE. The full DBCRE pipeline
+as do VAT-1022U DBCRE/SLOAM. The other released prediction files (UCM-0523, UCM-0323,
+VAT-0723 SLOAM) do not give the printed RMSE. The full DBCRE pipeline
 on the paper's input (20-67 GB processed bags per sequence) and the segmentation networks
 (Table III, no released weights; training is out of scope) were not run. Result: partial.
 
@@ -129,7 +129,7 @@ No GPU is needed (on hosts whose default Docker runtime is nvidia, add `-e NVIDI
 
 - Only 3 of 10 Table IV cells are reproduced from the files on the dataset server; the mismatches
   come from the released prediction files, not from the script (VAT-0723M-05 SLOAM values are
-  ~0.002 m placeholders; UCM files are dated May 2024). WSF-19 and VAT-0723U have no released
+  ~0.002 m placeholders). WSF-19 and VAT-0723U have no released
   baselines/ground truth on the server.
 - DBCRE was not run on its real input (`/tree_cloud_world` from the 20-67 GB processed bags plus a
   segmentation front end). The offline run on the released tree clouds is a smoke test of the node's
@@ -145,7 +145,7 @@ No GPU is needed (on hosts whose default Docker runtime is nvidia, add `-e NVIDI
 
 Partial confirmed. The upstream DBH-RMSE script reproduces 3 of 10 Table IV cells from the released baseline files. The others differ because of the released files themselves:
 - 25 near-zero SLOAM DBHs on VAT-0723M-05; without them SLOAM gives 7.47 cm against the printed 7.0.
-- The UCM predictions are dated after the paper.
+- The UCM predictions give 0.4-1.9 cm higher RMSE than printed. (All server files, including the matching VAT-1022 ones, carry the same 14 May 2024 upload date, so the date says nothing about versions.)
 - The ground truth has 76 trees, not 77.
 
 DBCRE ran offline with relaxed clustering on accumulated tree clouds, not on its real per-scan bag input, so its 11.4 cm is not comparable. Table III segmentation cannot be replicated because no weights are released.
